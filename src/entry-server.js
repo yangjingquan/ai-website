@@ -5,7 +5,9 @@ import { createSiteRouter, getPageMetadata, routes } from './router'
 import { caseCatalog } from './data/cases'
 
 export const prerenderPaths = [
-  ...routes.filter(({ path }) => !path.includes(':')).map(({ path }) => path),
+  ...routes
+    .filter((route) => !route.path.includes(':') && !route.redirect)
+    .map(({ path }) => path),
   ...caseCatalog.map(({ slug }) => `/cases/${slug}`)
 ]
 

@@ -1,14 +1,8 @@
 <template>
-  <figure class="wechat-qr" :class="{ 'wechat-qr--compact': compact }">
-    <div class="wechat-qr__frame">
-      <span class="wechat-qr__corner wechat-qr__corner--tl" aria-hidden="true"></span>
-      <span class="wechat-qr__corner wechat-qr__corner--tr" aria-hidden="true"></span>
-      <img src="/wechat-qr.png" alt="微信二维码，扫码添加微信" loading="lazy">
-      <span class="wechat-qr__corner wechat-qr__corner--bl" aria-hidden="true"></span>
-      <span class="wechat-qr__corner wechat-qr__corner--br" aria-hidden="true"></span>
-    </div>
-    <figcaption>
-      <strong>扫码添加微信</strong>
+  <figure class="wechat-qr" :class="{ 'wechat-qr--vertical': vertical, 'wechat-qr--large': large }">
+    <img class="wechat-qr__img" src="/wechat-qr.png" alt="杨井泉微信二维码，扫码添加好友咨询项目" loading="lazy" />
+    <figcaption class="wechat-qr__copy">
+      <strong>微信直接联系杨井泉</strong>
       <span>{{ hint }}</span>
     </figcaption>
   </figure>
@@ -16,7 +10,8 @@
 
 <script setup>
 defineProps({
-  compact: { type: Boolean, default: false },
-  hint: { type: String, default: '备注：项目咨询' }
+  vertical: { type: Boolean, default: false },
+  large: { type: Boolean, default: false },
+  hint: { type: String, default: '扫码加微信，备注“项目咨询”' }
 })
 </script>

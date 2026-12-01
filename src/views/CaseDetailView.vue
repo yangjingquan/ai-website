@@ -1,87 +1,227 @@
 <template>
-  <main class="site content-page case-detail-page" id="site" tabindex="-1">
-    <div class="wrap">
-      <SiteNav />
+  <main class="site" id="site" tabindex="-1">
+    <SiteNav />
 
-      <section v-if="project" class="case-detail-hero" aria-labelledby="case-detail-title">
-        <div class="case-detail-copy">
-          <div class="eyebrow">{{ project.category }} · {{ project.status }}</div>
-          <h1 id="case-detail-title">{{ project.name }}</h1>
-          <p class="content-lead">{{ project.summary }}</p>
-          <div class="hero-actions">
-            <RouterLink class="btn primary" :to="{ path: '/contact', query: { projectType: project.contactProjectType, source: project.contactSource }, hash: '#form-section' }">{{ project.contactAction }}</RouterLink>
-            <a v-if="project.demoUrl" class="btn secondary" :href="project.demoUrl" target="_blank" rel="noopener noreferrer">打开在线系统 ↗</a>
-            <a class="btn secondary" href="#case-modules-title">查看项目截图</a>
+    <template v-if="project">
+      <section class="page-hero" aria-labelledby="case-detail-title">
+        <div class="wrap">
+          <div class="page-hero__grid">
+            <div>
+              <div class="case-meta-row">
+                <RouterLink class="text-link" to="/cases" style="font-size:13px;">← 返回全部案例</RouterLink>
+                <span class="meta-pill">{{ project.category }}</span>
+                <span v-if="project.demoUrl" class="live-badge">{{ project.status }}</span>
+                <span v-else class="meta-pill">{{ project.status }}</span>
+              </div>
+
+              <h1 id="case-detail-title">{{ project.name }}</h1>
+              <p class="page-hero__lead">{{ project.summary }}</p>
+
+              <div class="hero-actions">
+                <RouterLink
+                  class="btn btn--primary"
+                  :to="{ path: '/contact', query: { projectType: project.contactProjectType, source: project.contactSource }, hash: '#form-section' }"
+                >
+                  {{ project.contactAction }}
+                </RouterLink>
+                <a
+                  v-if="project.demoUrl"
+                  class="btn btn--secondary"
+                  :href="project.demoUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {{ project.demoLabel || '访问在线系统' }} ↗
+                </a>
+                <a class="btn btn--ghost" href="#case-screens">看实景界面</a>
+              </div>
+
+              <div class="case-detail-metrics">
+                <div v-for="metric in project.metrics" :key="metric.value" class="case-detail-metric">
+                  <strong>{{ metric.value }}</strong>
+                  <span>{{ metric.label }}</span>
+                </div>
+              </div>
+            </div>
+
+            <aside class="summary-box" aria-label="项目概览">
+              <div class="summary-box__label">PROJECT SUMMARY</div>
+              <div class="summary-box__title">{{ project.shortName }}</div>
+              <p class="summary-box__desc">{{ project.summaryDescription }}</p>
+              <dl class="summary-kv">
+                <div class="summary-kv__row">
+                  <dt>交付形态</dt>
+                  <dd>{{ project.duration }}</dd>
+                </div>
+                <div class="summary-kv__row">
+                  <dt>当前状态</dt>
+                  <dd>{{ project.status }}</dd>
+                </div>
+                <div class="summary-kv__row">
+                  <dt>系统组成</dt>
+                  <dd>{{ project.scope }}</dd>
+                </div>
+              </dl>
+
+              <div v-if="project.miniProgramQr" class="case-qr-card">
+                <img :src="project.miniProgramQr" alt="微信扫码体验小程序" loading="lazy" />
+                <div>
+                  <strong>微信扫码体验线上小程序</strong>
+                  <span>打开微信扫一扫，直接查看「纳启字节集物」实际交互与商品流转。</span>
+                </div>
+              </div>
+            </aside>
           </div>
         </div>
-        <aside class="case-detail-summary" aria-label="项目概览">
-          <span>项目概览</span>
-          <strong>{{ project.shortName }}</strong>
-          <p>{{ project.summaryDescription }}</p>
-          <div class="summary-line"><b>项目状态</b><span>{{ project.status }}</span></div>
-          <div class="summary-line"><b>开发周期</b><span>{{ project.duration }}</span></div>
-          <div class="summary-line"><b>覆盖范围</b><span>{{ project.scope }}</span></div>
-        </aside>
       </section>
 
-      <template v-if="project">
-        <section class="section case-detail-section" aria-labelledby="case-background-title">
-          <div class="section-head"><h2 id="case-background-title" class="section-title">业务场景、项目范围与实际交付</h2><p class="section-subtitle">先说明适用场景与交付边界，再展示负责工作和可核验结果。</p></div>
-          <div class="case-story-grid">
-            <article class="case-story-panel"><span class="detail-kicker">{{ project.sceneKicker || '客户场景' }}</span><h3>{{ project.sceneHeading || '适合这样的业务' }}</h3><p>{{ project.customerScene }}</p></article>
-            <article class="case-story-panel case-story-scope"><span class="detail-kicker">02 / 项目范围</span><h3>{{ project.scope }}</h3><dl><div v-for="item in project.scopeItems" :key="item.label"><dt>{{ item.label }}</dt><dd>{{ item.value }}</dd></div></dl></article>
-            <article class="case-story-panel"><span class="detail-kicker">03 / 实际负责</span><h3>我承担的工作</h3><p>{{ project.work }}</p></article>
-            <article class="case-story-panel case-detail-result"><span class="detail-kicker">04 / 可核验交付</span><h3>已经交付的结果</h3><p>{{ project.result }}</p></article>
-          </div>
-          <h3 v-if="project.flowTitle" id="case-flow-title" class="case-flow-title">{{ project.flowTitle }}</h3>
-          <div class="case-delivery-flow" :aria-labelledby="project.flowTitle ? 'case-flow-title' : undefined" :aria-label="project.flowTitle ? undefined : '项目交付过程'" role="list">
-            <div v-for="(step, index) in project.deliveryFlow" :key="step" role="listitem">
-              <span>{{ String(index + 1).padStart(2, '0') }}</span>
-              <strong>{{ step }}</strong>
+      <!-- Background, Scope, Execution & Result -->
+      <section class="section" aria-labelledby="case-context-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="kicker">01 / CONTEXT & SCOPE</div>
+              <h2 id="case-context-title" class="section-title">要解决的业务卡点与交付范围</h2>
             </div>
+            <p class="section-subtitle">{{ project.customerScene }}</p>
           </div>
-        </section>
 
-        <section class="section soft-section case-detail-section" aria-labelledby="case-modules-title">
-          <div class="section-head"><div><h2 id="case-modules-title" class="section-title">{{ project.moduleTitle }}</h2><p class="section-subtitle">{{ project.moduleSubtitle }}</p></div></div>
-          <div class="case-module-grid">
-            <article v-for="(module, index) in project.modules" :key="module.title" class="case-module-card" :class="{ 'case-module-card--portrait': module.portrait, 'case-module-card--contain': module.contain, 'case-module-card--wide': module.wide }">
-              <figure>
-                <div class="case-phone-frame">
-                  <span class="case-phone-side-buttons" aria-hidden="true"></span>
-                  <ImageLightbox :src="module.image" :alt="module.imageAlt || `${project.name}${module.title}模块截图`" />
+          <div class="case-narrative-grid">
+            <article class="case-panel">
+              <div class="kicker kicker--muted">痛点与现状</div>
+              <h3>为什么需要这套系统</h3>
+              <p>{{ project.overview }}</p>
+              <div class="kicker kicker--muted" style="margin-top:22px;">工程落地</div>
+              <p>{{ project.work }}</p>
+            </article>
+
+            <article class="case-panel">
+              <div class="kicker kicker--muted">核心能力范围</div>
+              <h3>系统覆盖的关键模块</h3>
+              <dl class="scope-dl">
+                <div v-for="item in project.scopeItems" :key="item.label">
+                  <dt>{{ item.label }}</dt>
+                  <dd>{{ item.value }}</dd>
                 </div>
-                <figcaption>{{ String(index + 1).padStart(2, '0') }} / {{ module.title }} · 项目截图</figcaption>
-              </figure>
-              <div><h3>{{ module.title }}</h3><p>{{ module.description }}</p></div>
+              </dl>
             </article>
           </div>
-        </section>
 
-        <section class="section case-detail-section" aria-labelledby="case-stack-title">
-          <div class="case-stack-layout">
-            <div><div class="eyebrow">工程实现</div><h2 id="case-stack-title" class="section-title">{{ project.stackTitle || '按业务拆分，便于持续迭代。' }}</h2><p class="content-lead">{{ project.stackLead || '前后端、数据库和部署环境分层，便于后续扩展模块、接入数据和维护线上版本。' }}</p></div>
-            <div class="case-stack-card"><div v-for="group in project.stackGroups" :key="group.label"><span>{{ group.label }}</span><p>{{ group.value }}</p></div><div><span>测试与质量</span><p>{{ project.testing }}</p></div></div>
+          <article class="case-panel case-panel--highlight" style="margin-top:20px;">
+            <div class="kicker">交付结果</div>
+            <p style="margin-top:8px;color:var(--ink);font-weight:500;">{{ project.result }}</p>
+          </article>
+
+          <div style="margin-top:32px;">
+            <h3 style="font-size:17px;font-weight:700;">{{ project.flowTitle || '关键业务流转' }}</h3>
+            <div class="flow-strip" role="list">
+              <div v-for="(step, idx) in project.deliveryFlow" :key="step" class="flow-step" role="listitem">
+                <span>STEP {{ String(idx + 1).padStart(2, '0') }}</span>
+                <strong>{{ step }}</strong>
+              </div>
+            </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section class="contact-section" id="contact"><div class="wrap"><div class="contact-panel"><div><h2>{{ project.contactTitle }}</h2><p>先描述当前业务、最卡的流程和期望改善的结果，再一起确认适合的系统范围与交付方式。</p></div><RouterLink class="btn dark" :to="{ path: '/contact', query: { projectType: project.contactProjectType, source: project.contactSource }, hash: '#form-section' }">{{ project.contactAction }}</RouterLink></div></div></section>
-      </template>
+      <!-- Real Screens -->
+      <section class="section section--surface" id="case-screens" aria-labelledby="case-screens-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="kicker">02 / REAL INTERFACE</div>
+              <h2 id="case-screens-title" class="section-title">{{ project.moduleTitle }}</h2>
+            </div>
+            <p class="section-subtitle">{{ project.moduleSubtitle }}</p>
+          </div>
 
-      <section v-else class="case-detail-missing"><div class="eyebrow">案例不存在</div><h1>暂时找不到这个案例。</h1><RouterLink class="btn primary" to="/cases">返回项目案例</RouterLink></section>
-    </div>
-    <SiteFooter text="纳启字节信息技术工作室 · 案例详情" />
+          <div class="module-gallery" :class="{ 'module-gallery--desktop': !hasPortraitModules }">
+            <article
+              v-for="(module, idx) in project.modules"
+              :key="module.title"
+              class="module-card"
+              :class="{
+                'module-card--portrait': module.portrait,
+                'module-card--wide': module.wide,
+                'module-card--horizontal': !hasPortraitModules
+              }"
+            >
+              <div class="module-card__media">
+                <ImageLightbox :src="module.image" :alt="module.imageAlt || `${project.name} - ${module.title}`" />
+              </div>
+              <div class="module-card__body">
+                <span class="module-card__index">{{ String(idx + 1).padStart(2, '0') }} / SCREEN</span>
+                <h3>{{ module.title }}</h3>
+                <p>{{ module.description }}</p>
+              </div>
+            </article>
+          </div>
+
+          <p v-if="project.footnote" class="gallery-footnote">注：{{ project.footnote }}</p>
+        </div>
+      </section>
+
+      <!-- Engineering Architecture -->
+      <section class="section" aria-labelledby="case-stack-title">
+        <div class="wrap">
+          <div class="editorial-split">
+            <div class="editorial-split__lead">
+              <div class="kicker">03 / ARCHITECTURE</div>
+              <h2 id="case-stack-title">{{ project.stackTitle || '清晰分层，方便长期维护与交接' }}</h2>
+              <p>{{ project.stackLead }}</p>
+            </div>
+
+            <dl class="spec-table">
+              <div v-for="group in project.stackGroups" :key="group.label" class="spec-table__row">
+                <dt>{{ group.label }}</dt>
+                <dd>{{ group.value }}</dd>
+              </div>
+              <div v-if="project.testing" class="spec-table__row">
+                <dt>测试与质量保障</dt>
+                <dd>{{ project.testing }}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <ContactCta
+        :title="project.contactTitle"
+        description="可以先发来你的业务场景、涉及的角色和现有表格/参考系统，我会直接告诉你首期做哪些模块最合适，以及能否复用这套成熟架构。"
+        :primary-label="project.contactAction"
+        :primary-to="{ path: '/contact', query: { projectType: project.contactProjectType, source: project.contactSource }, hash: '#form-section' }"
+        secondary-label="看其他案例"
+        secondary-to="/cases"
+      />
+    </template>
+
+    <section v-else class="section">
+      <div class="wrap">
+        <div class="not-found-box">
+          <div class="not-found-box__code">404</div>
+          <h1>暂时找不到这个案例</h1>
+          <p>链接可能已更新，你可以返回案例目录查看全部项目。</p>
+          <div class="hero-actions">
+            <RouterLink class="btn btn--primary" to="/cases">返回全部案例</RouterLink>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <SiteFooter text="纳启字节信息技术工作室 · 项目案例复盘" />
   </main>
 </template>
 
 <script setup>
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import ImageLightbox from '../components/ImageLightbox.vue'
-import SiteFooter from '../components/SiteFooter.vue'
 import SiteNav from '../components/SiteNav.vue'
+import SiteFooter from '../components/SiteFooter.vue'
+import ImageLightbox from '../components/ImageLightbox.vue'
+import ContactCta from '../components/ContactCta.vue'
 import { getCaseBySlug } from '../data/cases'
 
 const route = useRoute()
 const project = computed(() => getCaseBySlug(route.params.slug))
+const hasPortraitModules = computed(() => Boolean(project.value?.modules?.some((m) => m.portrait)))
 </script>

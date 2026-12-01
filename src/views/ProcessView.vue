@@ -1,14 +1,166 @@
 <template>
-  <main class="site content-page process-page" id="site" tabindex="-1">
-    <div class="wrap"><SiteNav /><section class="content-hero" aria-labelledby="process-title"><div><div class="eyebrow">合作流程 · 阶段成果 · 上线确认</div><h1 id="process-title">从需求到上线，每一步都有明确成果。</h1><p class="content-lead">从需求评估、原型设计到开发、验收和上线，每个阶段都明确需要准备什么、会产出什么，以及由谁确认。</p><div class="hero-actions"><RouterLink class="btn primary" to="/pricing">查看报价说明</RouterLink><RouterLink class="btn secondary" to="/contact">预约流程评估</RouterLink></div></div><div class="hero-summary"><span>流程原则</span><strong>先范围 · 再排期 · 分阶段确认</strong><p>周期会根据项目范围和资料确认节奏确定。</p><div class="summary-line"><b>客户确认</b><span>范围、原型、阶段版本、验收结果</span></div><div class="summary-line"><b>开发交付</b><span>方案、版本、文档、环境和上线资料</span></div></div></section></div>
+  <main class="site" id="site" tabindex="-1">
+    <SiteNav />
 
-    <section class="section" id="delivery-stages" aria-labelledby="stage-title"><div class="wrap"><div class="section-head"><h2 id="stage-title" class="section-title">六个交付阶段</h2><p class="section-subtitle">每个阶段都有需要准备的资料、阶段成果和确认节点，完成前一阶段确认后再进入下一阶段。</p></div><div class="process-phase-row" aria-label="合作阶段分组"><span>01–02 · 评估与设计</span><span>03–04 · 方案与开发</span><span>05–06 · 验收与上线</span></div><div class="delivery-stage-grid"><article class="delivery-stage"><span>01</span><h3>需求沟通与范围评估</h3><p>需要准备：业务目标、用户角色、参考系统和现有资料。</p><strong>阶段成果：功能清单、首期边界、初步排期。</strong><small>周期：按项目范围排期 · 确认：客户指定负责人</small></article><article class="delivery-stage"><span>02</span><h3>页面原型与流程确认</h3><p>需要准备：已确认的业务范围和完整业务流程。</p><strong>阶段成果：页面结构、流程图、字段和状态。</strong><small>周期：按项目范围排期 · 确认：客户指定负责人</small></article><article class="delivery-stage"><span>03</span><h3>视觉与技术方案</h3><p>需要准备：原型、品牌资料和平台要求。</p><strong>阶段成果：视觉规范、技术选型、数据和接口方案。</strong><small>周期：按项目范围排期 · 确认：客户指定负责人</small></article><article class="delivery-stage"><span>04</span><h3>前后端开发与接口测试</h3><p>需要准备：确认后的原型、视觉和技术方案。</p><strong>阶段成果：阶段版本、接口测试记录和开发文档。</strong><small>周期：按项目范围排期 · 确认：客户指定负责人</small></article><article class="delivery-stage"><span>05</span><h3>测试验收与问题修复</h3><p>需要准备：阶段版本、验收清单和测试账号。</p><strong>阶段成果：问题记录、修复版本、验收结论。</strong><small>周期：按项目范围排期 · 确认：客户指定负责人</small></article><article class="delivery-stage"><span>06</span><h3>部署上线与资料交接</h3><p>需要准备：上线账号、域名、证书和发布资质。</p><strong>阶段成果：生产版本、部署说明、账号和维护建议。</strong><small>周期：按项目范围排期 · 确认：客户指定负责人</small></article></div></div></section>
+    <section class="page-hero" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="page-hero__grid">
+          <div>
+            <div class="kicker">PROCESS · 合作与交付流程</div>
+            <h1 id="process-title">每一步先看清产出物，确认无误再往下推进。</h1>
+            <p class="page-hero__lead">
+              软件定制最怕“闷头做两个月，交付出来完全不是想要的样子”。我把合作拆成 6 个透明节点，每个节点都有可查看、可测试的实际成果，把返工风险消化在动代码之前。
+            </p>
+            <div class="hero-actions">
+              <RouterLink class="btn btn--primary" to="/contact#form-section">预约第一步需求沟通</RouterLink>
+              <RouterLink class="btn btn--secondary" to="/pricing">查看分期付款节点</RouterLink>
+            </div>
+          </div>
 
-    <section class="section soft-section" id="responsibilities" aria-labelledby="responsibility-title"><div class="wrap"><div class="section-head"><h2 id="responsibility-title" class="section-title">合作双方的准备与交付责任</h2></div><div class="split-grid"><article class="info-panel"><div class="eyebrow">客户需要准备</div><ul class="check-list"><li>业务规则、价格、商品 / 服务资料和现有数据。</li><li>第三方平台账号、支付资质、域名和发布权限。</li><li>项目决策人、测试负责人和最终验收人。</li><li>按约定时间集中反馈，避免零散修改影响排期。</li></ul></article><article class="info-panel"><div class="eyebrow">工作室负责交付</div><ul class="check-list"><li>将需求拆成页面、流程、字段、权限和验收项。</li><li>按阶段提供演示版本、问题记录和交付资料。</li><li>协助部署、发布、账号交接和上线初期排查。</li><li>记录未完成项和后续迭代建议。</li></ul></article></div></div></section>
+          <aside class="summary-box" aria-label="流程要点">
+            <div class="summary-box__label">DELIVERY RHYTHM</div>
+            <div class="summary-box__title">小步确认 · 测试环境可见</div>
+            <p class="summary-box__desc">不靠口头汇报“进度 80%”，而是通过原型稿、测试链接和阶段验收清单同步进展。</p>
+            <dl class="summary-kv">
+              <div class="summary-kv__row">
+                <dt>确认机制</dt>
+                <dd>范围 → 原型 → 核心演示 → 上线验收</dd>
+              </div>
+              <div class="summary-kv__row">
+                <dt>交付资产</dt>
+                <dd>生产系统、源码、迁移脚本、操作手册</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-    <section class="section" id="rules" aria-labelledby="rules-title"><div class="wrap"><div class="section-head"><h2 id="rules-title" class="section-title">需求变更、验收和延期规则</h2><p class="section-subtitle">提前约定变更、验收、延期和维护规则，减少后续沟通成本。</p></div><div class="rule-grid"><article class="rule-card"><h3>需求变更</h3><p>小范围文案或样式优化可在阶段内调整；涉及流程、数据结构、平台数量或第三方能力的变化，需要重新评估。</p><span>按变更影响评估费用与排期</span></article><article class="rule-card"><h3>阶段验收</h3><p>以确认的功能清单和验收标准为准，客户在约定时间内集中反馈，避免反复零散修改。</p><span>约定时间内集中反馈并确认结论</span></article><article class="rule-card"><h3>项目延期</h3><p>客户资料、账号或确认延迟会影响排期，需记录原因和新的预计时间。</p><span>排期相应顺延并记录原因</span></article><article class="rule-card"><h3>上线维护</h3><p>区分上线问题修复与新需求开发，分别记录优先级、响应方式和费用。</p><span>维护期限、响应方式和费用按报价与合同约定</span></article></div></div></section>
+    <!-- 6 Clear Delivery Stages -->
+    <section class="section" aria-labelledby="stages-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">01 / SIX STAGES</div>
+            <h2 id="stages-title" class="section-title">从想法到上线的 6 个阶段</h2>
+          </div>
+          <p class="section-subtitle">每个阶段写清你需要配合的资料与我这边交付的成果，上一阶段确认后再进入下一阶段。</p>
+        </div>
 
-    <section class="contact-section" id="contact"><div class="wrap"><div class="contact-panel"><div><h2>想先确认合作节奏，可以把项目范围发来。</h2><p>准备业务类型、主要功能、参考系统和预计上线时间，我会按阶段说明资料、阶段成果和确认节点。</p><div class="chip-row"><span class="chip">业务类型</span><span class="chip">主要功能</span><span class="chip">参考系统</span><span class="chip">上线时间</span></div></div><RouterLink class="btn dark" to="/contact">预约流程沟通</RouterLink></div></div></section>
+        <div class="stage-list">
+          <article class="stage-item">
+            <div class="stage-item__head">
+              <span class="stage-item__num">STAGE 01</span>
+              <h3>需求初诊与首期边界</h3>
+            </div>
+            <div class="stage-item__meta">
+              <div><strong>你需要准备：</strong>一句话业务目标、涉及岗位角色、现有 Excel 或参考系统截图。</div>
+              <div><strong>阶段产出：</strong>首期功能清单、不包含范围说明、初步排期与报价单。</div>
+            </div>
+          </article>
+
+          <article class="stage-item">
+            <div class="stage-item__head">
+              <span class="stage-item__num">STAGE 02</span>
+              <h3>原型结构与数据流确认</h3>
+            </div>
+            <div class="stage-item__meta">
+              <div><strong>你需要准备：</strong>确认具体业务规则（价格、审批人、退货/退款口径、权限隔离）。</div>
+              <div><strong>阶段产出：</strong>关键页面路径、核心表单字段、订单/单据状态流转图。</div>
+            </div>
+          </article>
+
+          <article class="stage-item">
+            <div class="stage-item__head">
+              <span class="stage-item__num">STAGE 03</span>
+              <h3>界面规范与数据库建模</h3>
+            </div>
+            <div class="stage-item__meta">
+              <div><strong>你需要准备：</strong>品牌 Logo、基础视觉偏好，以及第三方平台账号（微信/支付/服务器）。</div>
+              <div><strong>阶段产出：</strong>界面风格规范、核心数据表设计、接口协议与版本迁移基线。</div>
+            </div>
+          </article>
+
+          <article class="stage-item">
+            <div class="stage-item__head">
+              <span class="stage-item__num">STAGE 04</span>
+              <h3>前后端分模块开发联调</h3>
+            </div>
+            <div class="stage-item__meta">
+              <div><strong>你需要准备：</strong>在核心模块演示时及时体验并集中给出调整反馈。</div>
+              <div><strong>阶段产出：</strong>可实际点击操作的测试环境版本、自动化测试覆盖与接口联调。</div>
+            </div>
+          </article>
+
+          <article class="stage-item">
+            <div class="stage-item__head">
+              <span class="stage-item__num">STAGE 05</span>
+              <h3>主流程验收与集中修复</h3>
+            </div>
+            <div class="stage-item__meta">
+              <div><strong>你需要准备：</strong>安排业务一线同事用真实场景跑一遍下单、审批、入出库与对账。</div>
+              <div><strong>阶段产出：</strong>问题清单记录、上线前集中修复与最终验收确认。</div>
+            </div>
+          </article>
+
+          <article class="stage-item">
+            <div class="stage-item__head">
+              <span class="stage-item__num">STAGE 06</span>
+              <h3>生产部署、交接与维护</h3>
+            </div>
+            <div class="stage-item__meta">
+              <div><strong>你需要准备：</strong>域名备案、服务器与发布权限（可全程远程协助办理）。</div>
+              <div><strong>阶段产出：</strong>生产环境部署、HTTPS 与数据备份策略、源码/文档交接及后续维护。</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Responsibilities & Collaboration Rules -->
+    <section class="section section--surface" aria-labelledby="rules-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">02 / WORKING RULES</div>
+            <h2 id="rules-title" class="section-title">变更、验收与交接规则提前说透</h2>
+          </div>
+          <p class="section-subtitle">项目顺不顺，往往取决于双方有没有把最容易产生摩擦的 4 件事事先约定清楚。</p>
+        </div>
+
+        <div class="rules-grid">
+          <article class="rule-tile">
+            <h3>需求变更怎么处理？</h3>
+            <p>页面文字、按钮文案或局部样式微调在阶段内直接配合优化；涉及核心流程改变、新增角色/端或数据库大改动的，先书面说明工期和费用影响，确认后再改。</p>
+            <small>原则：小调顺手改，大改先确认影响</small>
+          </article>
+
+          <article class="rule-tile">
+            <h3>怎么避免反复零散返工？</h3>
+            <p>每个里程碑提供测试环境后，建议客户侧由一位指定对接人汇总意见后集中反馈，避免多人各提一套互相矛盾的修改指令。</p>
+            <small>原则：单点对接，按清单闭环验收</small>
+          </article>
+
+          <article class="rule-tile">
+            <h3>资质与资料延迟怎么办？</h3>
+            <p>小程序认证、微信支付商户号、域名备案或业务资料延迟提供时，开发排期按实际等待天数顺延并同步记录，不影响双方信任。</p>
+            <small>原则：立项初期同步提醒提前办资质</small>
+          </article>
+
+          <article class="rule-tile">
+            <h3>上线后的维护怎么划分？</h3>
+            <p>严格区分“原有功能缺陷”与“新增业务需求”：质保期内属于约定范围内的程序缺陷免费修复；新模块或外部平台改版适配按需评估迭代。</p>
+            <small>原则：缺陷兜底，新需求透明报价</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <ContactCta
+      title="想先看你的项目大概需要几周、分哪几个阶段交付？"
+      description="简单发来业务场景和期望上线节点，我会先帮你拆出一份清晰的首期排期建议。"
+    />
+
     <SiteFooter text="纳启字节信息技术工作室 · 合作流程" />
   </main>
 </template>
@@ -16,4 +168,5 @@
 <script setup>
 import SiteNav from '../components/SiteNav.vue'
 import SiteFooter from '../components/SiteFooter.vue'
+import ContactCta from '../components/ContactCta.vue'
 </script>
